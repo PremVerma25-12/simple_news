@@ -1,0 +1,171 @@
+{% load static %}
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">  <!-- responsive ke liye -->
+  <title>दैनिक भास्कर</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <style>
+    body {
+      margin:0;
+      font-family:'Noto Sans Devanagari',sans-serif;
+      background:#f4f4f4;
+      color:#222;
+    }
+
+    /* Header */
+    header.topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:12px 20px;
+      background:#fff;
+      box-shadow:0 1px 4px rgba(0,0,0,.1);
+      position:sticky;
+      top:0;
+      z-index:1000;
+      flex-wrap:wrap; /* mobile ke liye wrap */
+    }
+    .brand{font-size:26px;font-weight:900;color:#000;}
+    .brand span{color:#e53935;}
+    .search{display:flex;gap:6px;flex:1;justify-content:flex-end;}
+    .search input{
+      padding:6px 10px;
+      border:1px solid #ccc;
+      border-radius:20px;
+      outline:none;
+      flex:1;
+      min-width:120px;
+    }
+    .search button{
+      padding:6px 14px;
+      border:none;
+      border-radius:20px;
+      background:#e53935;
+      color:#fff;
+      cursor:pointer;
+    }
+
+    /* Ticker */
+    .ticker{
+      background:#e53935;
+      color:#fff;
+      padding:6px 0;
+      font-weight:600;
+      font-size:14px;
+    }
+    .ticker a{
+      color:#fff;
+      text-decoration:none;
+      margin:0 12px;
+      white-space:nowrap;
+    }
+
+    /* Categories */
+    nav.cats{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      padding:10px 20px;
+      background:#fff;
+      border-bottom:1px solid #eee;
+    }
+    nav.cats a{
+      padding:6px 14px;
+      border-radius:20px;
+      background:#f0f0f0;
+      color:#000;
+      text-decoration:none;
+      font-size:14px;
+      white-space:nowrap;
+    }
+    nav.cats a:hover{background:#e53935;color:#fff;}
+
+    /* Container */
+    .container{
+      max-width:1200px;
+      margin:20px auto;
+      padding:0 20px;
+    }
+
+    /* Footer */
+    footer.footer{
+      background:#111;
+      color:#ccc;
+      padding:20px;
+      text-align:center;
+      margin-top:40px;
+      font-size:14px;
+    }
+    footer.footer a{color:#e53935;text-decoration:none;margin:0 6px;}
+
+    /* ---------- Responsive Design ---------- */
+    @media (max-width: 768px) {
+      .brand { font-size:20px; }
+      .search { width:100%; margin-top:10px; }
+      .search input { flex:1; }
+      nav.cats { gap:8px; font-size:13px; }
+      nav.cats a { padding:5px 10px; font-size:12px; }
+      .ticker { font-size:12px; }
+    }
+
+    @media (max-width: 480px) {
+      header.topbar { flex-direction:column; align-items:flex-start; }
+      .brand { font-size:18px; margin-bottom:8px; }
+      .search { width:100%; justify-content:flex-start; }
+      .search input { width:100%; }
+      nav.cats { padding:8px; gap:6px; }
+      nav.cats a { font-size:11px; padding:4px 8px; }
+      .ticker { font-size:11px; }
+      footer.footer { font-size:12px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">दैनिक<span>भास्कर</span></div>
+    <form action="{% url 'search' %}" method="get" class="search">
+      <input type="text" name="q" placeholder="खोजें..." value="{{ request.GET.q }}">
+      <button type="submit">🔍</button>
+    </form>
+  </header>
+
+  <!-- Breaking News Ticker -->
+  <div class="ticker">
+    <marquee behavior="scroll" direction="left" scrollamount="5">
+      {% for h in latest_headlines %}
+        <a href="{% url 'article_detail' h.slug %}">{{ h.title }}</a> |
+      {% empty %}
+        कोई ताज़ा खबर नहीं
+      {% endfor %}
+    </marquee>
+  </div>
+
+  <!-- Categories Menu -->
+  <nav class="cats">
+    <a href="{% url 'home'  %}">home</a>
+    {% for c in categories %}
+      <a href="{% url 'category_detail' c.slug %}">{{ c.name }}</a>
+    {% empty %}
+      <span>कोई श्रेणियां नहीं</span>
+    {% endfor %}
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>© {{ now|date:"Y" }} दैनिक भास्कर क्लोन | केवल डेमो के लिए</p>
+    <p>
+      <a href="#">हमसे संपर्क करें</a> • 
+      <a href="#">विज्ञापन</a> • 
+      <a href="#">गोपनीयता नीति</a>
+    </p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Featured</h2>
+<div class="grid">
+  {% for a in featured %}
+    <article class="card">
+      {% if a.cover_image %}<img src="{{ a.cover_image.url }}">{% endif %}
+      <h3><a href="{% url 'article_detail' a.slug %}">{{ a.title }}</a></h3>
+      <p>{{ a.summary|truncatechars:120 }}</p>
+    </article>
+  {% endfor %}
+</div>
+<h2>Latest</h2>
+<div class="grid">
+  {% for a in latest %}
+    <article class="card">
+      {% if a.cover_image %}<img src="{{ a.cover_image.url }}">{% endif %}
+      <h3><a href="{% url 'article_detail' a.slug %}">{{ a.title }}</a></h3>
+      <p>{{ a.summary|truncatechars:120 }}</p>
+    </article>
+  {% endfor %}
+</div>
+{% endblock %}

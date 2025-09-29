@@ -1,0 +1,5 @@
+#header{background:#111}
+#branding h1, #branding h1 a{color:#fff!important}
+div.breadcrumbs{background:#222;color:#ddd}
+.module h2{background:#e53935;color:#fff}
+.button, input[type=submit]{border-radius:10px}

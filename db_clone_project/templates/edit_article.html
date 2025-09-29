@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Article - News Admin Panel</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #ff6f00;
+            --primary-dark: #e65100;
+            --primary-light: #ffecb3;
+            --secondary: #455a64;
+            --light-bg: #f5f5f5;
+            --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            --hover-shadow: 0 6px 16px rgba(0,0,0,0.12);
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 18px 25px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .header-title {
+            font-size: 24px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+        
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .breadcrumb {
+            padding: 15px 25px;
+            background: white;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--secondary);
+        }
+        
+        .breadcrumb a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        .container {
+            flex: 1;
+            padding: 25px;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .edit-form {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .page-title {
+            color: var(--secondary);
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--primary-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+            font-size: 24px;
+        }
+        
+        .page-title i {
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            font-weight: 500;
+            display: block;
+            margin-bottom: 8px;
+            color: var(--secondary);
+            font-size: 16px;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 16px;
+            transition: border 0.3s, box-shadow 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(255, 111, 0, 0.2);
+        }
+        
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkbox-group input {
+            width: auto;
+            transform: scale(1.2);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn {
+            padding: 14px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        .btn-secondary {
+            background: #f0f0f0;
+            color: var(--secondary);
+        }
+        
+        .btn-secondary:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+            box-shadow: var(--hover-shadow);
+        }
+        
+        footer {
+            background: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            header {
+                padding: 15px;
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .breadcrumb {
+                padding: 12px 15px;
+                font-size: 13px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .edit-form {
+                padding: 20px;
+            }
+            
+            .page-title {
+                font-size: 20px;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-title {
+                font-size: 20px;
+            }
+            
+            .page-title {
+                font-size: 18px;
+            }
+            
+            input, textarea, select {
+                padding: 12px;
+                font-size: 15px;
+            }
+            
+            label {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-title">
+            <span>📰</span> News Admin Dashboard
+        </div>
+        <div class="user-info">
+            <div class="user-avatar">A</div>
+            <span>Admin User</span>
+        </div>
+    </header>
+    
+    <div class="breadcrumb">
+        <a href="#"><i class="fas fa-home"></i> Dashboard</a>
+        <span><i class="fas fa-chevron-right"></i></span>
+        <a href="#"><i class="fas fa-newspaper"></i> Articles</a>
+        <span><i class="fas fa-chevron-right"></i></span>
+        <span>Edit Article</span>
+    </div>
+    
+    <div class="container">
+        <div class="edit-form">
+            <h1 class="page-title">
+                <i class="fas fa-edit"></i> Edit Article - "Breaking News: Climate Summit Results"
+            </h1>
+            
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <div class="form-group">
+                    <label for="id_title"><i class="fas fa-heading"></i> Title</label>
+                    <input type="text" id="id_title" name="title" value="Breaking News: Climate Summit Results" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_content"><i class="fas fa-align-left"></i> Content</label>
+                    <textarea id="id_content" name="content" required>World leaders have reached a historic agreement at the latest climate summit, committing to reduce carbon emissions by 50% by 2030. The agreement, which came after two weeks of intense negotiations, represents a significant step forward in the global fight against climate change.</textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_category"><i class="fas fa-folder"></i> Category</label>
+                    <select id="id_category" name="category">
+                        <option value="news">News</option>
+                        <option value="politics" selected>Politics</option>
+                        <option value="technology">Technology</option>
+                        <option value="sports">Sports</option>
+                        <option value="entertainment">Entertainment</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_author"><i class="fas fa-user"></i> Author</label>
+                    <select id="id_author" name="author">
+                        <option value="1">John Smith</option>
+                        <option value="2">Sarah Johnson</option>
+                        <option value="3" selected>Michael Brown</option>
+                        <option value="4">Emily Davis</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="id_image"><i class="fas fa-image"></i> Featured Image</label>
+                    <input type="file" id="id_image" name="image">
+                    <small>Current: summit_image.jpg</small>
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="id_is_featured" name="is_featured" checked>
+                        <label for="id_is_featured">Feature this article on homepage</label>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="id_is_published" name="is_published" checked>
+                        <label for="id_is_published">Publish immediately</label>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <a href="#" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <footer>
+        <p>© 2023 News Admin Panel. All rights reserved.</p>
+    </footer>
+</body>
+</html>

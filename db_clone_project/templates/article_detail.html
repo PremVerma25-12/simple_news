@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="single">
+  <h1>{{ article.title }}</h1>
+  <p>{{ article.category }} • {{ article.published_at|date:"M d, Y" }}</p>
+  {% if article.cover_image %}<img src="{{ article.cover_image.url }}" class="hero">{% endif %}
+  <p class="summary">{{ article.summary }}</p>
+  <div class="content">{{ article.content|linebreaks }}</div>
+</article>
+{% endblock %}
